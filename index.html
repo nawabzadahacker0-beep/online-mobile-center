@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Mobile Center VIP - Online Sales</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Variables & Reset */
+        :root {
+            --bg-dark: #0b0c10;
+            --bg-card: #1f2833;
+            --primary-color: #66fcf1;
+            --secondary-color: #45f3ff;
+            --text-light: #ffffff;
+            --text-gray: #c5a880;
+            --gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Header / Navigation */
+        header {
+            background: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(102, 252, 241, 0.5);
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #afb9c4;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn-vip {
+            background: linear-gradient(135deg, var(--gold), #ffa500);
+            color: #000;
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            transition: 0.4s ease;
+        }
+
+        .btn-vip:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box {
+            background-color: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s ease;
+            border: 1px solid rgba(102, 252, 241, 0.1);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 20px rgba(102, 252, 241, 0.1);
+        }
+
+        .feature-box i {
+            font-size: 45px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-box h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        /* Products Section */
+        .products-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            font-weight: 800;
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 5px 25px rgba(255, 215, 0, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--gold);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #252e3d;
+        }
+
+        .product-details {
+            padding: 25px;
+        }
+
+        .product-details h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            color: #a4b0be;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price span {
+            font-size: 14px;
+            text-decoration: line-through;
+            color: #7f8c8d;
+        }
+
+        .btn-buy {
+            width: 100%;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+
+        /* Order Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            border: 2px solid var(--gold);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: var(--gold);
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #a4b0be;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #4a5568;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050508;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .developer-tag {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .developer-tag span {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .hero-content p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-mobile-screen-button"></i>Trust Mobile Center <span>VIP</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Mobiles</a></li>
+                <li><a href="#about">Features</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome To <span>Trust Mobile Center VIP</span></h1>
+            <p>Pakistan ki sab se trusted aur VIP online mobile sales shop. Premium smartphones ab behtareen prices aur quality warranty ke sath.</p>
+            <button class="btn-vip" onclick="scrollToProducts()">Browse Mobiles</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="about">
+        <div class="feature-box">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>100% Trust & Original</h3>
+            <p>Hum sirf 100% original aur PTA approved products customer tak pohnchate hain.</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>VIP Fast Delivery</h3>
+            <p>Pure Pakistan me mahfooz aur tez tareen delivery direct aapke dharwaze tak.</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-headset"></i>
+            <h3>24/7 VIP Support</h3>
+            <p>Aapki madad ke liye hamari team har waqt online dastyab hai.</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <h2 class="section-title">VIP Mobile <span>Collection</span></h2>
+        <div class="product-grid">
+            
+            <!-- Product 1 -->
+            <div class="product-card">
+                <span class="product-badge">Hot</span>
+                <!-- Aap image URL ko real product image se change kar sakte hain -->
+                <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=80" alt="iPhone 15 Pro Max" class="product-img">
+                <div class="product-details">
+                    <h3>iPhone 15 Pro Max</h3>
+                    <p class="product-desc">256GB Storage, Titanium Black, PTA Approved, VIP Quality.</p>
+                    <div class="product-price">
+                        Rs. 445,000 <span>Rs. 465,000</span>
+                    </div>
+                    <button class="btn-buy" onclick="openOrderModal('iPhone 15 Pro Max', 'Rs. 445,000')">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <span class="product-badge">VIP Choice</span>
+                <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=500&q=80" alt="Samsung Galaxy S24 Ultra" class="product-img">
+                <div class="product-details">
+                    <h3>Samsung S24 Ultra</h3>
+                    <p class="product-desc">12GB RAM, 512GB Storage, Titanium Gray, Official Warranty.</p>
+                    <div class="product-price">
+                        Rs. 395,000 <span>Rs. 415,000</span>
+                    </div>
+                    <button class="btn-buy" onclick="openOrderModal('Samsung S24 Ultra', 'Rs. 395,000')">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <span class="product-badge">New</span>
+                <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=500&q=80" alt="Xiaomi 14 Ultra" class="product-img">
+                <div class="product-details">
+                    <h3>Xiaomi 14 Ultra</h3>
+                    <p class="product-desc">16GB RAM, 512GB Storage, Leica Camera, Best Performance.</p>
+                    <div class="product-price">
+                        Rs. 285,000 <span>Rs. 299,000</span>
+                    </div>
+                    <button class="btn-buy" onclick="openOrderModal('Xiaomi 14 Ultra', 'Rs. 285,000')">Buy Now</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeOrderModal()">&times;</span>
+            <h3>Order Details</h3>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>Selected Mobile</label>
+                    <input type="text" id="selectedProduct" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="text" id="selectedPrice" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="customerName" placeholder="Apna naam likhein" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" id="customerPhone" placeholder="Mobile Number" required>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <textarea id="customerAddress" rows="3" placeholder="Mukammal Address likhein" required></textarea>
+                </div>
+                <button type="submit" class="btn-vip" style="width: 100%;">Confirm via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fa-solid fa-mobile-screen-button"></i>Trust Mobile Center <span>VIP</span>
+            </div>
+            <p>&copy; 2026 Trust Mobile Center VIP. All Rights Reserved.</p>
+            <div class="developer-tag">
+                Designed & Programmed by <span>Developer Nawab Zada</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript For Interactivity -->
+    <script>
+        // WhatsApp Configuration (Apna real WhatsApp number yahan likhein code me bina + sign ke)
+        const WHATSAPP_NUMBER = "923000000000"; // Misal ke taur par: 923xxxxxxxxxx
+
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView();
+        }
+
+        function openOrderModal(productName, price) {
+            document.getElementById('selectedProduct').value = productName;
+            document.getElementById('selectedPrice').value = price;
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        // Close modal if user clicks outside of it
+        window.onclick = function(event) {
+            let modal = document.getElementById('orderModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Form Submit to WhatsApp
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let product = document.getElementById('selectedProduct').value;
+            let price = document.getElementById('selectedPrice').value;
+            let name = document.getElementById('customerName').value;
+            let phone = document.getElementById('customerPhone').value;
+            let address = document.getElementById('customerAddress').value;
+
+            // WhatsApp Message Text
+            let message = `*--- NEW VIP ORDER ---*\n\n` +
+                          `*Product:* ${product}\n` +
+                          `*Price:* ${price}\n` +
+                          `-------------------------\n` +
+                          `*Customer Name:* ${name}\n` +
+                          `*Phone:* ${phone}\n` +
+                          `*Address:* ${address}\n\n` +
+                          `Please confirm my order quickly. Thank you!`;
+
+            // URL Encode message
+            let whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            
+            // Redirect to WhatsApp
+            window.open(whatsappUrl, '_blank');
+            closeOrderModal();
+        });
+    </script>
+</body>
+</html>
